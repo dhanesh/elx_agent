@@ -1,0 +1,37 @@
+# Build artifacts
+/_build/
+/deps/
+
+# Compiled BEAM files
+*.beam
+
+# Coverage reports
+/cover/
+
+# Crash dumps
+erl_crash.dump
+
+# Archives and persistent storage
+*.ez
+*.dets
+
+# Audit logs (generated at runtime, contain sensitive agent action data)
+/priv/audit*
+/apps/*/priv/audit*
+
+# Manifold temporary files
+.manifold/*.tmp
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+
+# MCP server state
+.serena/

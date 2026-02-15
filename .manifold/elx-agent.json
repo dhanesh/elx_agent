@@ -1,0 +1,311 @@
+{
+  "$schema": "https://raw.githubusercontent.com/dhanesh/manifold/main/install/manifold-structure.schema.json",
+  "schema_version": 3,
+  "feature": "elx-agent",
+  "phase": "VERIFIED",
+  "created": "2026-02-15T00:00:00Z",
+  "constraints": {
+    "business": [
+      {"id": "B1", "type": "invariant"},
+      {"id": "B2", "type": "invariant"},
+      {"id": "B3", "type": "goal"},
+      {"id": "B4", "type": "goal"}
+    ],
+    "technical": [
+      {"id": "T1", "type": "invariant"},
+      {"id": "T2", "type": "invariant"},
+      {"id": "T3", "type": "boundary"},
+      {"id": "T4", "type": "invariant"},
+      {"id": "T5", "type": "goal"},
+      {"id": "T6", "type": "boundary"},
+      {"id": "T7", "type": "goal"},
+      {"id": "T8", "type": "invariant"},
+      {"id": "T9", "type": "goal"}
+    ],
+    "user_experience": [
+      {"id": "U1", "type": "goal"},
+      {"id": "U2", "type": "goal"},
+      {"id": "U3", "type": "goal"}
+    ],
+    "security": [
+      {"id": "S1", "type": "invariant"},
+      {"id": "S2", "type": "invariant"},
+      {"id": "S3", "type": "invariant"},
+      {"id": "S4", "type": "boundary"},
+      {"id": "S5", "type": "invariant"}
+    ],
+    "operational": [
+      {"id": "O1", "type": "goal"},
+      {"id": "O2", "type": "boundary"},
+      {"id": "O3", "type": "invariant"},
+      {"id": "O4", "type": "goal"},
+      {"id": "O5", "type": "goal"}
+    ]
+  },
+  "tensions": [
+    {"id": "TN1", "type": "trade_off", "between": ["S1", "B3"], "status": "resolved", "decision": "A"},
+    {"id": "TN2", "type": "trade_off", "between": ["T3", "T2"], "status": "resolved", "decision": "A"},
+    {"id": "TN3", "type": "trade_off", "between": ["B3", "S4"], "status": "resolved", "decision": "A"},
+    {"id": "TN4", "type": "trade_off", "between": ["T8", "S3"], "status": "resolved", "decision": "A"},
+    {"id": "TN5", "type": "resource_tension", "between": ["T6", "T5"], "status": "resolved", "decision": "A"},
+    {"id": "TN6", "type": "resource_tension", "between": ["B4", "T6"], "status": "resolved", "decision": "A"},
+    {"id": "TN7", "type": "resource_tension", "between": ["B1", "O2"], "status": "resolved", "decision": "B"},
+    {"id": "TN8", "type": "hidden_dependency", "between": ["T9", "S1"], "status": "resolved", "decision": "A"}
+  ],
+  "anchors": {
+    "required_truths": [
+      {"id": "RT-1", "status": "SATISFIED", "maps_to": ["T2", "T3", "B1"]},
+      {"id": "RT-2", "status": "SATISFIED", "maps_to": ["T2", "T8", "T6", "B2"]},
+      {"id": "RT-3", "status": "SATISFIED", "maps_to": ["T6", "T8", "B2"]},
+      {"id": "RT-4", "status": "SATISFIED", "maps_to": ["S1", "T1", "T9"]},
+      {"id": "RT-5", "status": "SATISFIED", "maps_to": ["S1", "T9"]},
+      {"id": "RT-6", "status": "SATISFIED", "maps_to": ["T2", "T4", "O2", "O3"]},
+      {"id": "RT-7", "status": "SATISFIED", "maps_to": ["T4", "O3"]},
+      {"id": "RT-8", "status": "SATISFIED", "maps_to": ["S4", "B3", "S5"]},
+      {"id": "RT-9", "status": "SATISFIED", "maps_to": ["T5", "O2"]},
+      {"id": "RT-10", "status": "SATISFIED", "maps_to": ["U1", "O1", "O4"]},
+      {"id": "RT-11", "status": "SATISFIED", "maps_to": ["S5", "S1"]}
+    ],
+    "recommended_option": "A"
+  },
+  "iterations": [
+    {
+      "number": 1,
+      "phase": "constrain",
+      "timestamp": "2026-02-15T00:01:00Z",
+      "constraints_added": 21,
+      "by_category": {
+        "business": 4,
+        "technical": 9,
+        "user_experience": 3,
+        "security": 5,
+        "operational": 5
+      },
+      "result": "Discovered 21 constraints across all 5 categories via interview-driven process"
+    },
+    {
+      "number": 2,
+      "phase": "tension",
+      "timestamp": "2026-02-15T00:02:00Z",
+      "tensions_found": 8,
+      "tensions_resolved": 8,
+      "by_type": {
+        "trade_offs": 4,
+        "resource_tensions": 3,
+        "hidden_dependencies": 1
+      },
+      "result": "Surfaced 8 tensions across all types, all resolved with architectural decisions"
+    },
+    {
+      "number": 3,
+      "phase": "anchor",
+      "timestamp": "2026-02-15T00:03:00Z",
+      "required_truths": 11,
+      "by_status": {
+        "SATISFIED": 3,
+        "PARTIAL": 0,
+        "NOT_SATISFIED": 0,
+        "SPECIFICATION_READY": 8
+      },
+      "solution_options": 3,
+      "selected_option": "Option A: elixir_mlx + Bumblebee + Nx.Serving + Umbrella Project",
+      "result": "Derived 11 required truths via backward reasoning. 3 satisfied (dirty schedulers, model loading via Mlx.Hub+Mlx.Models+Mlx.IO, model selection now feasible), 0 gaps, 8 specification-ready. elixir_mlx v0.2.0 closes all gaps."
+    },
+    {
+      "number": 4,
+      "phase": "generate",
+      "timestamp": "2026-02-15T16:33:00Z",
+      "option": "A",
+      "artifacts_generated": 48,
+      "by_type": {
+        "code": 24,
+        "tests": 14,
+        "docs": 2,
+        "runbooks": 3,
+        "config": 4,
+        "scaffold": 1
+      },
+      "result": "Generated 48 artifacts from 26 constraints + 11 required truths. Initial: 44 via 4 parallel agents. Gap-closing: +4 test files (nlu/goal_tree_test, nlu/pipeline_test, pulse/reflection_test, telemetry_test) + edits to agent_test (T1, B4, T7) and @derive Inspect (U2)."
+    },
+    {
+      "number": 5,
+      "phase": "verify",
+      "timestamp": "2026-02-15T18:00:00Z",
+      "result": "PARTIAL — 17/26 constraints SATISFIED, 9 PARTIAL. 3 INVARIANT test gaps (T8, S3, T1) block VERIFIED. 6 gaps identified (1 blocking, 5 non-blocking). Code 96%, Test 58%, Docs 100%, Ops 100%.",
+      "gaps_found": 6,
+      "blocking_gaps": 1,
+      "non_blocking_gaps": 5
+    },
+    {
+      "number": 6,
+      "phase": "generate",
+      "timestamp": "2026-02-15T18:30:00Z",
+      "result": "Gap-closing generation: 4 new test files + 3 file edits. Closes G1 (T8+S3 NLU tests), G2 (T1 supervision tests), G3 (O2+T5 reflection tests), G4 (B4+T7 multi-agent tests), G5 (U2 @derive Inspect), G6 (O4 telemetry tests). All 6 gaps addressed via 3 parallel agents.",
+      "artifacts_added": 4,
+      "artifacts_edited": 3,
+      "gaps_addressed": ["G1", "G2", "G3", "G4", "G5", "G6"]
+    },
+    {
+      "number": 7,
+      "phase": "verify",
+      "timestamp": "2026-02-15T19:30:00Z",
+      "result": "PASS — All 11 INVARIANTs ✓, all 4 BOUNDARYs ✓, 10/11 GOALs ✓ (O5 ◐ declarative config). Phase transition: GENERATED → VERIFIED. 6/6 gaps closed. Coverage: 96% (25/26 SATISFIED)."
+    },
+    {
+      "number": 8,
+      "phase": "generate",
+      "timestamp": "2026-02-15T20:00:00Z",
+      "result": "G7 closed: config_test.exs (12 assertions) validates O5 env-var configuration defaults, test overrides, and Nx backend. All 26/26 constraints now SATISFIED."
+    }
+  ],
+  "convergence": {
+    "status": "CONVERGED",
+    "blocking_gaps": [],
+    "non_blocking_gaps": []
+  },
+  "generation": {
+    "option": "A",
+    "timestamp": "2026-02-15T16:33:00Z",
+    "artifacts": [
+      {"path": "mix.exs", "type": "scaffold", "satisfies": ["RT-4"], "status": "generated"},
+      {"path": ".formatter.exs", "type": "scaffold", "satisfies": [], "status": "generated"},
+      {"path": ".gitignore", "type": "scaffold", "satisfies": [], "status": "generated"},
+      {"path": "config/config.exs", "type": "config", "satisfies": ["RT-3", "RT-5", "RT-6", "RT-9", "RT-11"], "status": "generated"},
+      {"path": "config/dev.exs", "type": "config", "satisfies": ["S5"], "status": "generated"},
+      {"path": "config/test.exs", "type": "config", "satisfies": ["O2"], "status": "generated"},
+      {"path": "config/runtime.exs", "type": "config", "satisfies": ["O5"], "status": "generated"},
+      {"path": "apps/guardrails/mix.exs", "type": "code", "satisfies": ["RT-4", "S1"], "status": "generated"},
+      {"path": "apps/guardrails/.formatter.exs", "type": "scaffold", "satisfies": [], "status": "generated"},
+      {"path": "apps/guardrails/lib/guardrails.ex", "type": "code", "satisfies": ["S1"], "status": "generated"},
+      {"path": "apps/guardrails/lib/guardrails/application.ex", "type": "code", "satisfies": ["T1", "S1", "RT-4"], "status": "generated"},
+      {"path": "apps/guardrails/lib/guardrails/capabilities.ex", "type": "code", "satisfies": ["S4", "RT-8", "B3"], "status": "generated"},
+      {"path": "apps/guardrails/lib/guardrails/sandbox.ex", "type": "code", "satisfies": ["S4", "S1", "RT-8", "S3", "S2"], "status": "generated"},
+      {"path": "apps/guardrails/lib/guardrails/code_loader.ex", "type": "code", "satisfies": ["T9", "S1", "RT-5"], "status": "generated"},
+      {"path": "apps/guardrails/lib/guardrails/audit_log.ex", "type": "code", "satisfies": ["S5", "RT-11"], "status": "generated"},
+      {"path": "apps/guardrails/lib/guardrails/state_holder.ex", "type": "code", "satisfies": ["T4", "RT-7", "O3"], "status": "generated"},
+      {"path": "apps/guardrails/test/test_helper.exs", "type": "test", "validates": [], "status": "generated"},
+      {"path": "apps/guardrails/test/guardrails/sandbox_test.exs", "type": "test", "validates": ["S4", "S1", "S2", "RT-8"], "status": "generated"},
+      {"path": "apps/guardrails/test/guardrails/code_loader_test.exs", "type": "test", "validates": ["T9", "S1", "RT-5"], "status": "generated"},
+      {"path": "apps/guardrails/test/guardrails/audit_log_test.exs", "type": "test", "validates": ["S5", "RT-11"], "status": "generated"},
+      {"path": "apps/guardrails/test/guardrails/state_holder_test.exs", "type": "test", "validates": ["T4", "RT-7", "O3"], "status": "generated"},
+      {"path": "apps/agent/mix.exs", "type": "code", "satisfies": ["RT-4", "T2", "T7"], "status": "generated"},
+      {"path": "apps/agent/.formatter.exs", "type": "scaffold", "satisfies": [], "status": "generated"},
+      {"path": "apps/agent/lib/elx_agent.ex", "type": "code", "satisfies": ["B2", "B3", "U3", "T7"], "status": "generated"},
+      {"path": "apps/agent/lib/elx_agent/application.ex", "type": "code", "satisfies": ["T1", "T7"], "status": "generated"},
+      {"path": "apps/agent/lib/elx_agent/agent.ex", "type": "code", "satisfies": ["B2", "B3", "T4", "O3", "U1", "U2"], "status": "generated"},
+      {"path": "apps/agent/lib/elx_agent/agent_instance.ex", "type": "code", "satisfies": ["T1", "O3", "T7"], "status": "generated"},
+      {"path": "apps/agent/lib/elx_agent/pulse/health.ex", "type": "code", "satisfies": ["T3", "T5", "RT-9", "O1", "O4"], "status": "generated"},
+      {"path": "apps/agent/lib/elx_agent/pulse/reflection.ex", "type": "code", "satisfies": ["T5", "T3", "O2", "RT-9"], "status": "generated"},
+      {"path": "apps/agent/lib/elx_agent/nlu/goal_tree.ex", "type": "code", "satisfies": ["T8", "S3"], "status": "generated"},
+      {"path": "apps/agent/lib/elx_agent/nlu/pipeline.ex", "type": "code", "satisfies": ["T8", "B2", "S3"], "status": "generated"},
+      {"path": "apps/agent/lib/elx_agent/inference/model_server.ex", "type": "code", "satisfies": ["T2", "T6", "B1", "RT-2", "RT-3"], "status": "generated"},
+      {"path": "apps/agent/lib/elx_agent/inference/serving.ex", "type": "code", "satisfies": ["T2", "T3", "B1", "RT-1", "RT-6"], "status": "generated"},
+      {"path": "apps/agent/lib/elx_agent/telemetry.ex", "type": "code", "satisfies": ["O1", "O4", "RT-10"], "status": "generated"},
+      {"path": "apps/agent/test/test_helper.exs", "type": "test", "validates": [], "status": "generated"},
+      {"path": "apps/agent/test/elx_agent/agent_test.exs", "type": "test", "validates": ["B2", "B3", "T4", "O3", "T1", "B4", "T7"], "status": "generated"},
+      {"path": "apps/agent/test/elx_agent/pulse/health_test.exs", "type": "test", "validates": ["T3", "T5", "O1", "RT-9"], "status": "generated"},
+      {"path": "apps/agent/test/elx_agent/inference/model_server_test.exs", "type": "test", "validates": ["T2", "T6", "B1", "RT-2"], "status": "generated"},
+      {"path": "apps/agent/test/elx_agent/inference/serving_test.exs", "type": "test", "validates": ["T2", "T3", "B1", "RT-1"], "status": "generated"},
+      {"path": "apps/agent/test/elx_agent/nlu/goal_tree_test.exs", "type": "test", "validates": ["T8", "S3", "TN4"], "status": "generated"},
+      {"path": "apps/agent/test/elx_agent/nlu/pipeline_test.exs", "type": "test", "validates": ["T8", "B2", "S3"], "status": "generated"},
+      {"path": "apps/agent/test/elx_agent/pulse/reflection_test.exs", "type": "test", "validates": ["T5", "O2", "TN7"], "status": "generated"},
+      {"path": "apps/agent/test/elx_agent/telemetry_test.exs", "type": "test", "validates": ["O4", "O1", "RT-10"], "status": "generated"},
+      {"path": "apps/agent/test/elx_agent/config_test.exs", "type": "test", "validates": ["O5", "RT-3"], "status": "generated"},
+      {"path": "docs/elx-agent/ARCHITECTURE.md", "type": "doc", "satisfies": ["B1", "B2", "B3", "B4", "T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "S1", "S2", "S3", "S4", "S5", "O1", "O2", "O3", "O4", "O5"], "status": "generated"},
+      {"path": "docs/elx-agent/DECISIONS.md", "type": "doc", "satisfies": ["TN1", "TN2", "TN3", "TN4", "TN5", "TN6", "TN7", "TN8"], "status": "generated"},
+      {"path": "ops/runbooks/mlx-inference-failure.md", "type": "runbook", "satisfies": ["T2", "T3", "O1", "O2", "O4"], "status": "generated"},
+      {"path": "ops/runbooks/agent-crash-loop.md", "type": "runbook", "satisfies": ["T1", "T4", "O3", "O4", "RT-7"], "status": "generated"},
+      {"path": "ops/runbooks/memory-budget-exceeded.md", "type": "runbook", "satisfies": ["T6", "O2", "O4"], "status": "generated"}
+    ],
+    "coverage": {
+      "constraints_addressed": 26,
+      "constraints_total": 26,
+      "percentage": 100,
+      "required_truths_addressed": 11,
+      "required_truths_total": 11,
+      "tensions_documented": 8,
+      "tensions_total": 8
+    }
+  },
+  "constraint_graph": {
+    "version": 1,
+    "nodes": {
+      "B1": {"type": "constraint", "status": "SATISFIED"},
+      "B2": {"type": "constraint", "status": "SATISFIED"},
+      "B3": {"type": "constraint", "status": "SATISFIED"},
+      "B4": {"type": "constraint", "status": "SATISFIED"},
+      "T1": {"type": "constraint", "status": "SATISFIED"},
+      "T2": {"type": "constraint", "status": "SATISFIED"},
+      "T3": {"type": "constraint", "status": "SATISFIED"},
+      "T4": {"type": "constraint", "status": "SATISFIED"},
+      "T5": {"type": "constraint", "status": "SATISFIED"},
+      "T6": {"type": "constraint", "status": "SATISFIED"},
+      "T7": {"type": "constraint", "status": "SATISFIED"},
+      "T8": {"type": "constraint", "status": "SATISFIED"},
+      "T9": {"type": "constraint", "status": "SATISFIED"},
+      "U1": {"type": "constraint", "status": "SATISFIED"},
+      "U2": {"type": "constraint", "status": "SATISFIED"},
+      "U3": {"type": "constraint", "status": "SATISFIED"},
+      "S1": {"type": "constraint", "status": "SATISFIED"},
+      "S2": {"type": "constraint", "status": "SATISFIED"},
+      "S3": {"type": "constraint", "status": "SATISFIED"},
+      "S4": {"type": "constraint", "status": "SATISFIED"},
+      "S5": {"type": "constraint", "status": "SATISFIED"},
+      "O1": {"type": "constraint", "status": "SATISFIED"},
+      "O2": {"type": "constraint", "status": "SATISFIED"},
+      "O3": {"type": "constraint", "status": "SATISFIED"},
+      "O4": {"type": "constraint", "status": "SATISFIED"},
+      "O5": {"type": "constraint", "status": "SATISFIED"},
+      "TN1": {"type": "tension", "status": "SATISFIED"},
+      "TN2": {"type": "tension", "status": "SATISFIED"},
+      "TN3": {"type": "tension", "status": "SATISFIED"},
+      "TN4": {"type": "tension", "status": "SATISFIED"},
+      "TN5": {"type": "tension", "status": "SATISFIED"},
+      "TN6": {"type": "tension", "status": "SATISFIED"},
+      "TN7": {"type": "tension", "status": "SATISFIED"},
+      "TN8": {"type": "tension", "status": "SATISFIED"},
+      "RT-1": {"type": "required_truth", "status": "SATISFIED"},
+      "RT-2": {"type": "required_truth", "status": "SATISFIED"},
+      "RT-3": {"type": "required_truth", "status": "SATISFIED"},
+      "RT-4": {"type": "required_truth", "status": "SATISFIED"},
+      "RT-5": {"type": "required_truth", "status": "SATISFIED"},
+      "RT-6": {"type": "required_truth", "status": "SATISFIED"},
+      "RT-7": {"type": "required_truth", "status": "SATISFIED"},
+      "RT-8": {"type": "required_truth", "status": "SATISFIED"},
+      "RT-9": {"type": "required_truth", "status": "SATISFIED"},
+      "RT-10": {"type": "required_truth", "status": "SATISFIED"},
+      "RT-11": {"type": "required_truth", "status": "SATISFIED"}
+    },
+    "edges": {
+      "dependencies": [
+        {"from": "T2", "to": "B1", "label": "elixir_mlx enables local-only inference"},
+        {"from": "T8", "to": "B2", "label": "NLU pipeline enables natural language instructions"},
+        {"from": "T4", "to": "O3", "label": "OTP state recovery enables auto-restart"},
+        {"from": "S1", "to": "S4", "label": "guardrail immutability requires action sandbox"},
+        {"from": "T7", "to": "B4", "label": "multi-agent architecture enables scaling"},
+        {"from": "T5", "to": "T3", "label": "adaptive pulse must respect scheduler limits"},
+        {"from": "T9", "to": "S1", "label": "hot-reload requires guardrail app boundary first"},
+        {"from": "T8", "to": "T2", "label": "NLU pipeline depends on MLX inference"},
+        {"from": "S4", "to": "B3", "label": "sandbox mediates autonomy capabilities"},
+        {"from": "RT-2", "to": "RT-1", "label": "model loading requires working NIF layer"},
+        {"from": "RT-3", "to": "RT-2", "label": "model selection requires model loading capability"},
+        {"from": "RT-5", "to": "RT-4", "label": "namespace restriction requires app boundary"}
+      ],
+      "conflicts": [
+        {"from": "S1", "to": "B3", "label": "resolved via OTP application boundary (TN1)"},
+        {"from": "T6", "to": "T5", "label": "resolved via tiered pulse architecture (TN5)"},
+        {"from": "T3", "to": "T2", "label": "resolved via dirty schedulers (TN2)"},
+        {"from": "B3", "to": "S4", "label": "resolved via tiered capabilities (TN3)"},
+        {"from": "T8", "to": "S3", "label": "resolved via two-stage AST parsing (TN4)"},
+        {"from": "B4", "to": "T6", "label": "resolved via shared model weights (TN6)"},
+        {"from": "B1", "to": "O2", "label": "resolved via hibernation mode (TN7)"}
+      ],
+      "satisfies": [
+        {"from": "RT-1", "to": "TN2", "label": "elixir_mlx dirty schedulers confirmed"},
+        {"from": "RT-2", "to": "T2", "label": "elixir_mlx v0.2.0 Mlx.Hub+Mlx.Models+Mlx.IO provides model loading"},
+        {"from": "RT-3", "to": "T8", "label": "model selection feasible via Mlx.Hub HuggingFace integration"},
+        {"from": "RT-6", "to": "TN7", "label": "Nx.Serving enables hibernation pattern"}
+      ]
+    }
+  }
+}
