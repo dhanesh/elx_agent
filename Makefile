@@ -1,5 +1,5 @@
 .PHONY: help deps compile test test.unit test.integration test.watch \
-       run run.iex clean clean.all fmt fmt.check lint dialyzer \
+       run run.iex run.tui clean clean.all fmt fmt.check lint dialyzer \
        release release.tar docs
 
 # ── Config ──────────────────────────────────────────────────────────
@@ -53,6 +53,9 @@ run: ## Start the application
 
 run.iex: ## Start with interactive shell
 	iex -S mix
+
+run.tui: ## Start the terminal user interface
+	mix tui
 
 # ── Code Quality ────────────────────────────────────────────────────
 

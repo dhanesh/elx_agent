@@ -1,0 +1,209 @@
+{
+  "verification": {
+    "timestamp": "2026-02-16T11:30:00Z",
+    "result": "SATISFIED",
+    "mode": "default",
+    "notes": "TUI is a presentation layer wrapping thoroughly-tested APIs. No TUI-specific unit tests (Owl interactive IO primitives are inherently untestable). All 113 underlying tests pass (0 failures). Invariant implementations verified via code inspection and indirect API test coverage.",
+    "matrix": [
+      {
+        "constraint": "B1",
+        "type": "invariant",
+        "code": true,
+        "test": false,
+        "docs": true,
+        "ops": false,
+        "status": "SATISFIED",
+        "evidence": "app.ex:40-81 dynamic menu, model_manager.ex:57-78 handles all 4 states. Underlying ModelServer.status/0 tested in model_server_test.exs"
+      },
+      {
+        "constraint": "B2",
+        "type": "boundary",
+        "code": true,
+        "test": true,
+        "docs": true,
+        "ops": true,
+        "status": "SATISFIED",
+        "evidence": "113 tests, 0 failures. Only new files created. mix compile: 0 TUI errors."
+      },
+      {
+        "constraint": "B3",
+        "type": "boundary",
+        "code": true,
+        "test": false,
+        "docs": true,
+        "ops": true,
+        "status": "SATISFIED",
+        "evidence": "mix.exs:57 {:owl, ~> 0.13}. mix deps.get confirms single new dep. Pure Elixir, no NIFs."
+      },
+      {
+        "constraint": "T1",
+        "type": "invariant",
+        "code": true,
+        "test": false,
+        "docs": true,
+        "ops": false,
+        "status": "SATISFIED",
+        "evidence": "chat.ex:222 calls Serving.generate/2 directly. No reference to start_agent/2 in any TUI code. Serving.generate tested in serving_test.exs."
+      },
+      {
+        "constraint": "T2",
+        "type": "invariant",
+        "code": true,
+        "test": false,
+        "docs": true,
+        "ops": false,
+        "status": "SATISFIED",
+        "evidence": "chat.ex:112-129 build_prompt/1 with correct <|begin_of_text|>, <|start_header_id|>, <|eot_id|> tokens per Meta Llama-3.2 spec."
+      },
+      {
+        "constraint": "T3",
+        "type": "invariant",
+        "code": true,
+        "test": false,
+        "docs": true,
+        "ops": false,
+        "status": "SATISFIED",
+        "evidence": "agent_manager.ex:119-122 DynamicSupervisor.start_child(AgentSupervisor, {AgentInstance, opts}). Same path as all 113 passing tests."
+      },
+      {
+        "constraint": "T4",
+        "type": "boundary",
+        "code": true,
+        "test": false,
+        "docs": true,
+        "ops": false,
+        "status": "SATISFIED",
+        "evidence": "model_manager.ex:138-176 Owl.Spinner.run wrapping poll_until_loaded/0 polling ModelServer.status() every 500ms."
+      },
+      {
+        "constraint": "T5",
+        "type": "boundary",
+        "code": true,
+        "test": false,
+        "docs": true,
+        "ops": false,
+        "status": "SATISFIED",
+        "evidence": "chat.ex:60-99 recursive loop/2 with history parameter. No GenServer, no ETS, no mutable state."
+      },
+      {
+        "constraint": "U1",
+        "type": "goal",
+        "code": true,
+        "test": false,
+        "docs": true,
+        "ops": false,
+        "status": "SATISFIED",
+        "evidence": "display.ex:38-65 welcome_banner/0 with ASCII art, model repo, status."
+      },
+      {
+        "constraint": "U2",
+        "type": "goal",
+        "code": true,
+        "test": false,
+        "docs": true,
+        "ops": false,
+        "status": "SATISFIED",
+        "evidence": "app.ex:36-82 main_menu_loop with Owl.IO.select: Chat, Model Management, Agent Management, System Status, Quit."
+      },
+      {
+        "constraint": "U3",
+        "type": "goal",
+        "code": true,
+        "test": false,
+        "docs": true,
+        "ops": false,
+        "status": "SATISFIED",
+        "evidence": "display.ex:107-116 typewriter/2 with grapheme-cluster iteration and configurable delay (15ms default)."
+      },
+      {
+        "constraint": "U4",
+        "type": "goal",
+        "code": true,
+        "test": false,
+        "docs": true,
+        "ops": false,
+        "status": "SATISFIED",
+        "evidence": "chat.ex:133-214 handle_command clauses: /quit, /q, /clear, /help, /history, /status, /temp, /tokens."
+      },
+      {
+        "constraint": "S1",
+        "type": "invariant",
+        "code": true,
+        "test": false,
+        "docs": true,
+        "ops": false,
+        "status": "SATISFIED",
+        "evidence": "agent_manager.ex:222-262 select_capabilities/0 with Owl.IO.multiselect. Safe defaults preset + custom selection."
+      },
+      {
+        "constraint": "S2",
+        "type": "invariant",
+        "code": true,
+        "test": false,
+        "docs": true,
+        "ops": false,
+        "status": "SATISFIED",
+        "evidence": "agent_manager.ex uses Agent.get_state/1, Pulse.Health.get_metrics/1, ElxAgent.list_agents/0. No direct ETS reads. Verified by grep: zero :ets references in TUI code."
+      },
+      {
+        "constraint": "O1",
+        "type": "goal",
+        "code": true,
+        "test": false,
+        "docs": true,
+        "ops": true,
+        "status": "SATISFIED",
+        "evidence": "app.ex:86-141 show_system_status showing model status, memory, agents, VM memory, schedulers, uptime."
+      },
+      {
+        "constraint": "O2",
+        "type": "boundary",
+        "code": true,
+        "test": false,
+        "docs": true,
+        "ops": true,
+        "status": "SATISFIED",
+        "evidence": "tui.ex Mix.Tasks.Tui with app.start. Makefile:57-58 run.tui target."
+      }
+    ],
+    "coverage": {
+      "invariants": {"satisfied": 7, "total": 7, "percentage": 100},
+      "goals": {"satisfied": 6, "total": 6, "percentage": 100},
+      "boundaries": {"satisfied": 3, "total": 3, "percentage": 100}
+    },
+    "artifact_verification": {
+      "declared": 8,
+      "found_on_disk": 8,
+      "missing": 0
+    },
+    "linking_validation": {
+      "json_ids": 26,
+      "markdown_headings": 26,
+      "orphaned_json_ids": 0,
+      "orphaned_markdown_headings": 0,
+      "tension_between_refs_valid": true,
+      "required_truth_maps_to_valid": true
+    },
+    "compilation": {
+      "tui_errors": 0,
+      "tui_warnings": 0,
+      "pre_existing_warnings": 7
+    },
+    "existing_tests": {
+      "total": 113,
+      "passed": 113,
+      "failed": 0,
+      "excluded": 4
+    },
+    "required_truths": [
+      {"id": "RT-1", "status": "SATISFIED", "evidence": "owl 0.13.0 in deps, Owl.IO.select/Spinner/Table all used in TUI code"},
+      {"id": "RT-2", "status": "SATISFIED", "evidence": "model_manager.ex polls ModelServer.status/0 returning :idle/:loading/:ready/:error"},
+      {"id": "RT-3", "status": "SATISFIED", "evidence": "chat.ex:222 calls Serving.generate(prompt, opts) with raw template string"},
+      {"id": "RT-4", "status": "SATISFIED", "evidence": "chat.ex:112-129 build_prompt/1 produces <|begin_of_text|>...<|eot_id|> format"},
+      {"id": "RT-5", "status": "SATISFIED", "evidence": "agent_manager.ex:119-122 DynamicSupervisor.start_child with AgentInstance"},
+      {"id": "RT-6", "status": "SATISFIED", "evidence": "agent_manager.ex uses Agent.get_state/1 + Pulse.Health.get_metrics/1 + list_agents/0"},
+      {"id": "RT-7", "status": "SATISFIED", "evidence": "tui.ex:21 Mix.Task.run(\"app.start\") before App.main()"}
+    ],
+    "gaps": []
+  }
+}

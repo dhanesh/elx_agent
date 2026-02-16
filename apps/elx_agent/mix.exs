@@ -51,7 +51,10 @@ defmodule ElxAgent.MixProject do
       {:tokenizers, "~> 0.4"},
 
       # Telemetry for observable agent state (U1, O1: Telemetry-Driven Monitoring)
-      {:telemetry, "~> 1.0"}
+      {:telemetry, "~> 1.0"},
+
+      # TUI library for interactive terminal interface (B3: Single Lightweight Dependency, RT-1)
+      {:owl, "~> 0.13"}
     ]
   end
 end
